@@ -218,6 +218,7 @@ function renderPendingPhotoAction(){
           const l=labels[locale]||labels.en;
           const text=l.title+'\n\n'+l.intro+'\n\n'+l.amount+': KES '+Number(data.amount||0).toLocaleString()+'\n'+l.paybill+': '+String(data.paybill||'880100')+'\n'+l.account+': '+String(data.tillShortCode||'')+'\n'+l.reference+': '+String(data.bookingReference||'')+'\n\n'+l.steps+'\n\n'+l.wait;
           clearSession();
+          try{sessionStorage.setItem('lueri_ncba_instr',JSON.stringify({reference:String(data.bookingReference||''),paybill:data.paybill,account:data.paymentAccount,amount:data.amount}));}catch(_e){}
           window.location.assign('/delivery-checkout.html?reference='+encodeURIComponent(String(data.bookingReference||'')));
           return;
         }
