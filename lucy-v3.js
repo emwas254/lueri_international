@@ -242,6 +242,7 @@
       if(!res.ok)throw new Error(d.error||'payment init failed');
       if(d.paymentMethod==='ncba_till'){
         clearSession();
+        try{sessionStorage.setItem('lueri_ncba_instr',JSON.stringify({reference:String(d.bookingReference||''),paybill:d.paybill,account:d.paymentAccount,amount:d.amount}));}catch(_e){}
         window.location.assign('/delivery-checkout.html?reference='+encodeURIComponent(String(d.bookingReference||'')));
         return;
       }
