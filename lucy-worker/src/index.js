@@ -27,7 +27,8 @@ const BASE_HEADERS = {
 };
 
 function json(data, status = 200, extra = {}) {
-  return new Response(JSON.stringify(data, {      status,
+  return new Response(JSON.stringify(data), {
+    status,
     headers: { ...BASE_HEADERS, ...extra },
   });
 }
@@ -58,7 +59,7 @@ export default {
     if (url.pathname !== '/api/lucy') return json({ error: 'Not found' }, 404);
     if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405, { Allow: 'POST' });
 
-    // Defense in depth only: Origin can be forged by scripts. Real protection is the limits below.
+    // Defence in depth only: Origin can be forged by scripts. Real protection is the limits below.
     if (!ALLOWED_ORIGINS.has(request.headers.get('Origin') || '')) {
       return json({ error: 'Forbidden' }, 403);
     }
