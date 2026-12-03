@@ -50,7 +50,7 @@ async function routeLegs(pickup: [number, number], drop: [number, number]): Prom
   const { start, end } = pickBases(BASES, pickup, drop);
   const S: [number, number] = [start.lat, start.lng], E: [number, number] = [end.lat, end.lng];
   const fallback = () => ({ legs: estimateLegs(S, pickup, drop, 1.4, 22, E), start, end });
-  if (!LOCATIONIQ_API_KEY) return fallback();
+  if (!LOCATIONIQ_API_KEY || await rateLimited(admin, "locationiq-day", "all", 400, 86400)) return fallback();
   const pts = [S, pickup, drop, E].map(([la, ln]) => `${ln},${la}`).join(";");
   const url = `https://us1.locationiq.com/v1/directions/driving/${pts}?key=${LOCATIONIQ_API_KEY}&overview=false&steps=false`;
   try {
@@ -94,6 +94,11 @@ Deno.serve(async (req) => {
   const now = new Date();
   const opts = quoteOptions(legs, { service, weightKg: weight, waitMin: wait, when: now }, cfg, now);
 
+  // Estimated distance (routing down or daily cap hit) is never a firm price: send it to manual review.
+  if (legs.estimated && opts.now.decision === "auto") {
+    opts.now = { ...opts.now, decision: "review", priceKes: null, reasons: [...opts.now.reasons, "Routing unavailable: manual price required."] };
+    opts.scheduled = null;
+  }
   const expiresAt = new Date(now.getTime() + QUOTE_TTL_MIN * 60_000).toISOString();
   const save = async (label: "standard" | "express" | "scheduled", q: Quote) => {
     const { data: row, error } = await admin.from("distance_quotes").insert({
