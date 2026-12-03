@@ -11,6 +11,8 @@
   window.__lucyUiV3 = true;
 
   const API_BASE = 'https://ylifvexqamxvwzvhmwex.supabase.co/functions/v1';
+  const N8N_WEBHOOK_URL = ''; // Set the production HTTPS webhook URL to enable general-question routing.
+  const N8N_WHATSAPP_URL = 'https://wa.link/qk7m3b';
   const SUPPORTED_LOCALES = ['en','sw','fr','es','ar','pt','zh'];
   const LUCY_AVATAR = 'assets/lucy-avatar.webp';
   const LUCY_AVATAR_SMALL = 'assets/lucy-avatar-sm.webp';
@@ -30,6 +32,7 @@
     alt:{en:'Parcel photo',sw:'Picha ya kifurushi',fr:'Photo du colis',es:'Foto del paquete',ar:'صورة الطرد',pt:'Foto do pacote',zh:'包裹照片'},
     attached:{en:'📷 Parcel photo attached',sw:'📷 Picha ya kifurushi imeambatishwa',fr:'📷 Photo du colis jointe',es:'📷 Foto del paquete adjunta',ar:'📷 تم إرفاق صورة الطرد',pt:'📷 Foto do pacote anexada',zh:'📷 已附上包裹照片'},
     typing:{en:'Typing…',sw:'Inaandika…',fr:'Saisie…',es:'Escribiendo…',ar:'يكتب الآن…',pt:'Digitando…',zh:'正在输入…'},
+    n8nWhatsApp:{en:'Contact Lueri on WhatsApp',sw:'Wasiliana na Lueri kupitia WhatsApp',fr:'Contacter Lueri sur WhatsApp',es:'Contactar con Lueri por WhatsApp',ar:'تواصل مع Lueri عبر واتساب',pt:'Contactar a Lueri pelo WhatsApp',zh:'通过 WhatsApp 联系 Lueri'},
     upload:{en:'📷 Upload Photo',sw:'📷 Pakia picha',fr:'📷 Envoyer une photo',es:'📷 Subir foto',ar:'📷 تحميل صورة',pt:'📷 Enviar foto',zh:'📷 上传照片'},
     typeDetails:{en:'⌨ Type Details',sw:'⌨ Andika maelezo',fr:'⌨ Saisir les détails',es:'⌨ Escribir detalles',ar:'⌨ أدخل التفاصيل',pt:'⌨ Digitar detalhes',zh:'⌨ 输入详情'},
     retryPhoto:{en:'↻ Retry Photo',sw:'↻ Tuma picha tena',fr:'↻ Renvoyer la photo',es:'↻ Reenviar foto',ar:'↻ إعادة إرسال الصورة',pt:'↻ Reenviar foto',zh:'↻ 重新发送照片'},
@@ -65,6 +68,32 @@
   let locale='en', deliveryState={step:'IDLE'}, history=[], isOpen=false, busy=false, payBusy=false;
 
   const L = m => m[locale] || m.en;
+
+  // Mirrors the booking and tracking guards in supabase/functions/lucy-chat/index.ts.
+  function shouldUseN8n(message,topicIntent,imageData){
+    if(!N8N_WEBHOOK_URL || deliveryState.step !== 'IDLE' || String(topicIntent||'').trim() || imageData)return false;
+    const value=String(message||'').trim();
+    if(!value)return false;
+    const bookingIntent=/\b(book(ing)?|pick ?up|schedule|send (a |my )?(parcel|package|document)s?|(need|want) (a )?(courier|rider|delivery)|réserver|reservar|agendar|agiza|oda)\b/i.test(value) || /(حجز|预订|预约|取件)/.test(value);
+    const trackingIntent=/\b(track|tracking|track delivery|delivery status|where is my delivery|fuatilia|oda yangu iko wapi|suivre|suivi|rastrear|seguimiento|تتبع|حالة التوصيل|追踪|配送状态)\b/i.test(value);
+    const protectedTopic=/\b(rewards?|reward points?|tiers?|membership|member|corporate|business plans?|company plans?|enterprise|plans?|pricing|price|prices|cost|costs|how much|rates?|tariffs?|fees?|quote|quotation|discounts?|loyalty|benefits|bei|gharama|uanachama|zawadi|viwango|mipango|biashara|tarif|tarifs|prix|co[uû]t|combien|adhésion|adhesion|membres[ií]a|precios|precio|cu[aá]nto|coste|costo|membresía|planes|preços|preco|preço|quanto|planos|adesão|adesao|membro)\b/iu.test(value) || /(مكافآت|المكافآت|عضوية|العضوية|مستويات|الشركات|خطط|الأسعار|السعر|التكلفة|كم|会员|奖励|等级|企业|计划|价格|费用|多少钱)/u.test(value);
+    return !bookingIntent && !trackingIntent && !protectedTopic;
+  }
+
+  function appendN8nWhatsAppLink(messageElement){
+    if(!messageElement)return;
+    messageElement.appendChild(document.createTextNode('\n'));
+    const link=document.createElement('a');
+    link.setAttribute('href',N8N_WHATSAPP_URL);
+    link.setAttribute('target','_blank');
+    link.setAttribute('rel','noopener noreferrer');
+    link.setAttribute('dir',locale==='ar'?'rtl':'auto');
+    link.textContent=L(S.n8nWhatsApp);
+    link.style.textDecoration='underline';
+    link.style.fontWeight='600';
+    link.style.unicodeBidi='plaintext';
+    messageElement.appendChild(link);
+  }
   function t(k){return(UI[locale]||UI.en)[k];}
   function currentLocale(){try{const c=[document.documentElement.dataset.lueriLanguage,document.documentElement.dataset.lucyLanguage,window.LueriI18n&&typeof window.LueriI18n.get==='function'?window.LueriI18n.get():null,localStorage.getItem('lueri_language'),localStorage.getItem('lueri-language'),localStorage.getItem('lueri_lang'),localStorage.getItem('lueri_locale')];return c.find(v=>SUPPORTED_LOCALES.includes(v))||'en';}catch(_){return'en';}}
 
@@ -287,20 +316,42 @@
     if(imageData)savePendingPhoto(imageData);
     saveSession();
     try{
-      const res=await fetch(`${API_BASE}/lucy-chat`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,locale,topic_intent:topicIntent,delivery_state:deliveryState,history:history.slice(-9),...(imageData?{image_data:imageData}:{})})});
-      const data=await res.json().catch(()=>({}));
+      let data=null,usedN8n=false;
+      if(shouldUseN8n(message,topicIntent,imageData)){
+        const controller=new AbortController();
+        const timeoutId=setTimeout(()=>controller.abort(),15000);
+        try{
+          const n8nRes=await fetch(N8N_WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,locale,history:history.slice(-8)}),signal:controller.signal});
+          if(n8nRes.status===200){
+            const candidate=await n8nRes.json().catch(()=>null);
+            if(candidate&&typeof candidate.reply==='string'&&candidate.reply.trim()){
+              data={reply:candidate.reply,escalate:candidate.escalate===true};
+              usedN8n=true;
+            }
+          }
+        }catch(_n8nError){
+          // Optional n8n failure is silent; the existing Supabase request runs below.
+        }finally{clearTimeout(timeoutId);}
+      }
+      if(!usedN8n){
+        const res=await fetch(\${API_BASE}/lucy-chat,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,locale,topic_intent:topicIntent,delivery_state:deliveryState,history:history.slice(-9),...(imageData?{image_data:imageData}:{})})});
+        data=await res.json().catch(()=>({}));
+        if(!res.ok)throw new Error(data?.error||'Request failed');
+      }
       typing?.remove();
-      if(!res.ok)throw new Error(data?.error||'Request failed');
       const reply=String(data?.reply||'');
-      const isPayment=['PAYMENT_READY','INITIATE_PAYMENT'].includes(data?.action);
-      if(reply&&!isPayment)addMessage(reply,'bot');
-      if(data?.delivery_state&&typeof data.delivery_state==='object')deliveryState=data.delivery_state;
+      const isPayment=!usedN8n&&['PAYMENT_READY','INITIATE_PAYMENT'].includes(data?.action);
+      if(reply&&!isPayment){
+        const replyElement=addMessage(reply,'bot');
+        if(usedN8n&&data?.escalate===true)appendN8nWhatsAppLink(replyElement);
+      }
+      if(!usedN8n&&data?.delivery_state&&typeof data.delivery_state==='object')deliveryState=data.delivery_state;
       renderDeliveryTypeActions();renderParcelActions();clearPendingPhoto();renderPendingPhotoAction();
       history.push({role:'user',content:message});
       if(reply)history.push({role:'assistant',content:reply});
       history=history.slice(-20);saveSession();
       if(isPayment)startPayment(data);
-      if(data?.action==='START_MEMBERSHIP_CHECKOUT'&&data?.payload?.checkout_url){
+      if(!usedN8n&&data?.action==='START_MEMBERSHIP_CHECKOUT'&&data?.payload?.checkout_url){
         const url=String(data.payload.checkout_url);
         if(/^https:\/\/lueriinternational\.com\/checkout\.html\?/.test(url)){clearSession();window.location.assign(url);}
       }
