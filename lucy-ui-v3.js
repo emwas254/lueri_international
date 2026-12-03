@@ -102,8 +102,8 @@
     const el=document.createElement('div');el.className=`lucy-message ${role}${typing?' lucy-typing':''}`;
     const value=String(text??'');
     if(imageData){const img=document.createElement('img');img.src=imageData;img.alt=L(S.alt);img.style.cssText='display:block;max-width:210px;max-height:180px;width:auto;height:auto;border-radius:10px;margin-bottom:6px;object-fit:cover;';el.appendChild(img);}
-    let last=0;const re=/(https:\/\/lueriinternational\.com\/(?:corporate|rewards)\.html)/g;let m;
-    while((m=re.exec(value))){el.append(document.createTextNode(value.slice(last,m.index)));const a=document.createElement('a');a.href=m[1];a.target='_self';a.rel='noopener';a.textContent=m[1];a.style.textDecoration='underline';a.style.fontWeight='600';el.append(a);last=m.index+m[1].length;}
+    let last=0;const re=/(https:\/\/(?:lueriinternational\.com\/(?:corporate|rewards)\.html|wa\.link\/[A-Za-z0-9]+))/g;let m;
+    while((m=re.exec(value))){el.append(document.createTextNode(value.slice(last,m.index)));const a=document.createElement('a');a.href=m[1];a.target=/wa\.link/.test(m[1])?'_blank':'_self';a.rel='noopener noreferrer';a.textContent=m[1];a.style.textDecoration='underline';a.style.fontWeight='600';el.append(a);last=m.index+m[1].length;}
     el.append(document.createTextNode(value.slice(last)));
     box.appendChild(el);box.scrollTop=box.scrollHeight;return el;
   }
@@ -255,7 +255,7 @@
         note?.remove();payBusy=false;
         deliveryState={step:'IDLE'};clearPendingPhoto();saveSession();
         renderDeliveryTypeActions();renderParcelActions();
-        addMessage(L(S.quote).replace('{ref}',String(d.bookingReference||'')),'bot');
+        addMessage(L(S.quote).replace('{ref}',String(d.bookingReference||'')),'bot'); try{const ref=String(d.bookingReference||''),box=document.getElementById('lucy-messages'),wa=document.createElement('a');wa.href='https://wa.me/254713261719?text='+encodeURIComponent('Hi Lueri, my booking reference is '+ref+'. '+(p.pickup||'')+' to '+(p.dropoff||'')+'.');wa.target='_blank';wa.rel='noopener noreferrer';wa.textContent='Continue on WhatsApp';wa.style.cssText='display:inline-block;margin:8px 0 0;padding:10px 16px;border-radius:999px;background:#25D366;color:#fff;font-weight:700;text-decoration:none;align-self:flex-start';if(box){box.appendChild(wa);box.scrollTop=box.scrollHeight;}}catch(_e){}
         return;
       }
       if(d.paymentMethod==='ncba_till'){
