@@ -334,7 +334,7 @@
         }finally{clearTimeout(timeoutId);}
       }
       if(!usedN8n){
-        const res=await fetch(\${API_BASE}/lucy-chat,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,locale,topic_intent:topicIntent,delivery_state:deliveryState,history:history.slice(-9),...(imageData?{image_data:imageData}:{})})});
+        const res=await fetch(`${API_BASE}/lucy-chat`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,locale,topic_intent:topicIntent,delivery_state:deliveryState,history:history.slice(-9),...(imageData?{image_data:imageData}:{})})});
         data=await res.json().catch(()=>({}));
         if(!res.ok)throw new Error(data?.error||'Request failed');
       }
