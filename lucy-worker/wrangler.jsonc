@@ -1,0 +1,22 @@
+{
+  "name": "lueri-lucy-proxy",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "routes": [
+    { "pattern": "lueriinternational.com/api/lucy", "zone_name": "lueriinternational.com" },
+    { "pattern": "www.lueriinternational.com/api/lucy", "zone_name": "lueriinternational.com" }
+  ],
+  "observability": { "enabled": true },
+  "ratelimits": [
+    {
+      "name": "LUCY_IP_LIMITER",
+      "namespace_id": "4101",
+      "simple": { "limit": 12, "period": 60 }
+    },
+    {
+      "name": "LUCY_GLOBAL_LIMITER",
+      "namespace_id": "4102",
+      "simple": { "limit": 200, "period": 60 }
+    }
+  ]
+}
