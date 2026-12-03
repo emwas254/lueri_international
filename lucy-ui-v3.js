@@ -80,6 +80,21 @@
     return !bookingIntent && !trackingIntent && !protectedTopic;
   }
 
+  async function requestN8nReply(message){
+    const controller=new AbortController();
+    const timeoutId=setTimeout(()=>controller.abort(),15000);
+    try{
+      const response=await fetch(N8N_WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,locale,history:history.slice(-8)}),signal:controller.signal});
+      if(response.status!==200)return null;
+      const payload=await response.json().catch(()=>null);
+      if(!payload||typeof payload.reply!=='string'||!payload.reply.trim())return null;
+      return {reply:payload.reply,escalate:payload.escalate===true};
+    }catch(_n8nError){
+      // Optional n8n failure is silent; sendMessage falls back to Supabase.
+      return null;
+    }finally{clearTimeout(timeoutId);}
+  }
+
   function appendN8nWhatsAppLink(messageElement){
     if(!messageElement)return;
     messageElement.appendChild(document.createTextNode('\n'));
@@ -318,20 +333,8 @@
     try{
       let data=null,usedN8n=false;
       if(shouldUseN8n(message,topicIntent,imageData)){
-        const controller=new AbortController();
-        const timeoutId=setTimeout(()=>controller.abort(),15000);
-        try{
-          const n8nRes=await fetch(N8N_WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,locale,history:history.slice(-8)}),signal:controller.signal});
-          if(n8nRes.status===200){
-            const candidate=await n8nRes.json().catch(()=>null);
-            if(candidate&&typeof candidate.reply==='string'&&candidate.reply.trim()){
-              data={reply:candidate.reply,escalate:candidate.escalate===true};
-              usedN8n=true;
-            }
-          }
-        }catch(_n8nError){
-          // Optional n8n failure is silent; the existing Supabase request runs below.
-        }finally{clearTimeout(timeoutId);}
+        const n8nData=await requestN8nReply(message);
+        if(n8nData){data=n8nData;usedN8n=true;}
       }
       if(!usedN8n){
         const res=await fetch(`${API_BASE}/lucy-chat`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,locale,topic_intent:topicIntent,delivery_state:deliveryState,history:history.slice(-9),...(imageData?{image_data:imageData}:{})})});
