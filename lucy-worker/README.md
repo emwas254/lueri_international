@@ -6,7 +6,7 @@ The browser never sees the n8n URL or the shared secret. Any non-200 from this W
 `lucy-ui-v3.js` fall back to the Supabase Lucy silently.
 
 ## What it enforces
-- POST only, JSON only, allowed Origins only (defense in depth; Origin can be forged by scripts).
+- POST only, JSON only, allowed Origins only (defence in depth; Origin can be forged by scripts).
 - Max body 8 KB, message max 500 chars, history max 8 items, 7 locales; unknown fields dropped.
 - Rate limits via the Workers Rate Limiting binding: 12 requests/min per IP and 200/min global
   (limits are approximate and counted per Cloudflare location, so treat them as abuse protection,
