@@ -4,7 +4,7 @@
     --paper-dim:#F3EFE9;
     --route:#174A72;
     --slate:#5C6672;
-    --signal:#B77A43;
+    --signal:#8B552E;
     --line: rgba(44,33,27,0.16);
     --success: #2e7d32;
     --error: #c62828;
@@ -42,6 +42,7 @@
     --space-8: 96px;
   }
   [data-theme="dark"] {
+    --signal:#D7A16E;
     --ink:#FFFFFF;
     --paper:#172536;
     --paper-dim:#24364A;
@@ -319,7 +320,8 @@
   .overlay-copy{ color:rgba(255,255,255,0.8); font-size:1.05rem; margin-bottom:20px; }
   .overlay-ref{ font-family:'IBM Plex Mono',monospace; font-size:.95rem; color:var(--signal); margin-bottom:16px; }
 
-  .btn-signal{ background:var(--signal); color:var(--ink); border:none; }
+  .btn-signal{ background:var(--signal); color:#FFFFFF; border:none; }
+  [data-theme="dark"] .btn-signal{ color:#172536; }
   .btn-block{ width:100%; justify-content:center; }
 
 /* FINAL HERO POLISH — clean artwork, no embedded route strip */
