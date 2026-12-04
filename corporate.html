@@ -30,27 +30,27 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 <style>
   :root{
-    --ink:#1B2620;
-    --paper:#F0EAD8;
-    --paper-dim:#e6dfc9;
-    --route:#B8321F;
-    --slate:#4A5A52;
-    --signal:#E8B93D;
-    --line: rgba(27,38,32,0.16);
+    --ink:#2C211B;
+    --paper:#FFFFFF;
+    --paper-dim:#F3EFE9;
+    --route:#174A72;
+    --slate:#5C6672;
+    --signal:#B77A43;
+    --line: rgba(44,33,27,0.16);
     --success: #2e7d32;
     --error: #c62828;
     --card-bg: var(--paper);
-    --paper-rgb: 240,234,216;
+    --paper-rgb: 255,255,255;
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
   [data-theme="dark"] {
-    --ink:#F0EAD8;
-    --paper:#1B2620;
-    --paper-dim:#24312a;
-    --slate:#a0b0a7;
-    --line: rgba(240,234,216,0.16);
-    --card-bg: #24312a;
-    --paper-rgb: 27,38,32;
+    --ink:#FFFFFF;
+    --paper:#172536;
+    --paper-dim:#24364A;
+    --slate:#B7C3CE;
+    --line: rgba(247,244,239,0.16);
+    --card-bg: #24364A;
+    --paper-rgb: 23,37,54;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -59,8 +59,8 @@
     font-family:'IBM Plex Sans', sans-serif; line-height:1.5;
     transition: background-color 0.3s ease, color 0.3s ease;
     background-image:
-      radial-gradient(circle at 20% 10%, rgba(27,38,32,0.03) 0, transparent 40%),
-      radial-gradient(circle at 80% 90%, rgba(27,38,32,0.03) 0, transparent 40%);
+      radial-gradient(circle at 20% 10%, rgba(44,33,27,0.03) 0, transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(44,33,27,0.03) 0, transparent 40%);
   }
   .reveal { opacity: 0; transform: translateY(30px); transition: var(--transition); }
   .reveal.active { opacity: 1; transform: translateY(0); }
@@ -144,9 +144,9 @@
   .hero{ padding:80px 0 60px; }
   .docket{
     background:var(--paper); border:1.5px solid var(--ink); position:relative; padding:48px 40px;
-    box-shadow: 12px 12px 0 rgba(27,38,32,0.08); transition: var(--transition);
+    box-shadow: 12px 12px 0 rgba(44,33,27,0.08); transition: var(--transition);
   }
-  .docket:hover { transform: translate(-4px, -4px); box-shadow: 16px 16px 0 rgba(27,38,32,0.1); }
+  .docket:hover { transform: translate(-4px, -4px); box-shadow: 16px 16px 0 rgba(44,33,27,0.1); }
   .docket::before, .docket::after{
     content:""; position:absolute; width:12px; height:12px; border:1.5px solid var(--ink);
     border-radius:50%; background:var(--paper-dim); top:16px;
@@ -204,21 +204,21 @@
   .form-group { margin-bottom: 24px; }
   .form-label{ display:block; margin-bottom:8px; color:var(--signal); font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; }
   .form-input{
-    width:100%; padding:14px; border:1px solid rgba(240,234,216,0.2); background: rgba(255,255,255,0.03);
+    width:100%; padding:14px; border:1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.03);
     color:var(--paper); border-radius:4px; font-family:'IBM Plex Sans', sans-serif; font-size:1rem; transition: var(--transition);
   }
   .form-input:focus{ outline:none; border-color:var(--signal); background: rgba(255,255,255,0.08); }
   .form-input.invalid { border-color: var(--error); }
-  .form-input::placeholder{ color: rgba(240,234,216,0.4); }
+  .form-input::placeholder{ color: rgba(255,255,255,0.4); }
   textarea.form-input{ resize: vertical; }
   select.form-input{ cursor: pointer; }
   .form-row2{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
   @media (max-width:760px){ .form-row2{ grid-template-columns:1fr; } }
-  .form-hint{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; color: rgba(240,234,216,0.55); margin-top:6px; display:block; }
+  .form-hint{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; color: rgba(255,255,255,0.55); margin-top:6px; display:block; }
   /* Honeypot: invisible to people, present to bots that fill every field. */
   .honeypot{ position:absolute !important; left:-9999px !important; width:1px; height:1px; opacity:0; pointer-events:none; }
   .success-overlay {
-    position: fixed; inset: 0; background: rgba(27,38,32,0.95); z-index: 1000;
+    position: fixed; inset: 0; background: rgba(23,37,54,0.95); z-index: 1000;
     display: none; align-items: center; justify-content: center; text-align: center; color: var(--paper); padding: 24px;
   }
   .success-overlay.active { display: flex; animation: fadeIn 0.4s ease; }
@@ -258,7 +258,7 @@
 
 </style>
 
-<style id="lueriCorporatePaymentPanelStyles">.lueri-payment-panel{position:fixed;inset:0;z-index:10050;background:rgba(27,38,32,.76);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px}.lueri-payment-panel.active{display:flex}.lueri-payment-card{width:min(780px,100%);height:min(92vh,880px);background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.35)}.lueri-payment-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 18px;background:var(--ink);color:var(--paper)}.lueri-payment-head strong{font-family:'Oswald',sans-serif}.lueri-payment-head small{display:block;opacity:.72;margin-top:3px}.lueri-payment-close{width:34px;height:34px;border-radius:50%;border:1px solid rgba(240,234,216,.35);background:transparent;color:var(--paper);font-size:1.3rem;cursor:pointer}.lueri-payment-body{position:relative;flex:1;min-height:0}.lueri-payment-body iframe{width:100%;height:100%;border:0}.lueri-payment-loading{position:absolute;inset:0;display:grid;place-items:center;background:#fff;color:var(--slate);font-family:'IBM Plex Mono',monospace;font-size:.78rem;z-index:2}.lueri-payment-loading.hidden{display:none}.lueri-payment-status{text-align:center;padding:9px 14px;background:var(--paper);color:var(--slate);font-size:.72rem;border-top:1px solid var(--line)}@media(max-width:600px){.lueri-payment-panel{padding:0}.lueri-payment-card{width:100%;height:100%;border-radius:0}}
+<style id="lueriCorporatePaymentPanelStyles">.lueri-payment-panel{position:fixed;inset:0;z-index:10050;background:rgba(23,37,54,.76);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:18px}.lueri-payment-panel.active{display:flex}.lueri-payment-card{width:min(780px,100%);height:min(92vh,880px);background:#fff;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.35)}.lueri-payment-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 18px;background:var(--ink);color:var(--paper)}.lueri-payment-head strong{font-family:'Oswald',sans-serif}.lueri-payment-head small{display:block;opacity:.72;margin-top:3px}.lueri-payment-close{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:var(--paper);font-size:1.3rem;cursor:pointer}.lueri-payment-body{position:relative;flex:1;min-height:0}.lueri-payment-body iframe{width:100%;height:100%;border:0}.lueri-payment-loading{position:absolute;inset:0;display:grid;place-items:center;background:#fff;color:var(--slate);font-family:'IBM Plex Mono',monospace;font-size:.78rem;z-index:2}.lueri-payment-loading.hidden{display:none}.lueri-payment-status{text-align:center;padding:9px 14px;background:var(--paper);color:var(--slate);font-size:.72rem;border-top:1px solid var(--line)}@media(max-width:600px){.lueri-payment-panel{padding:0}.lueri-payment-card{width:100%;height:100%;border-radius:0}}
 
   /* Canonical Lueri footer brand lockup */
   .footer-brand{align-items:flex-start;min-width:0;}
