@@ -1,15 +1,15 @@
 :root{
-    --ink:#2C211B;
-    --paper:#FFFFFF;
-    --paper-dim:#F3EFE9;
-    --route:#174A72;
-    --slate:#5C6672;
-    --signal:#8B552E;
-    --line: rgba(44,33,27,0.16);
+    --ink:#1B2620;
+    --paper:#F0EAD8;
+    --paper-dim:#e6dfc9;
+    --route:#B8321F;
+    --slate:#4A5A52;
+    --signal:#E8B93D;
+    --line: rgba(27,38,32,0.16);
     --success: #2e7d32;
     --error: #c62828;
     --card-bg: var(--paper);
-    --paper-rgb: 255,255,255;
+    --paper-rgb: 240,234,216;
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     /* Motion tokens — same easing family as --transition, split by duration
@@ -25,9 +25,9 @@
     /* Elevation tokens — same idiom as .docket's existing hard offset
        shadow (no blur, stamped-paper look), just given names so new
        components reuse the identity instead of inventing ad hoc shadows. */
-    --shadow-1: 6px 6px 0 rgba(44,33,27,0.08);
-    --shadow-2: 12px 12px 0 rgba(44,33,27,0.08);
-    --shadow-3: 16px 16px 0 rgba(44,33,27,0.1);
+    --shadow-1: 6px 6px 0 rgba(27,38,32,0.08);
+    --shadow-2: 12px 12px 0 rgba(27,38,32,0.08);
+    --shadow-3: 16px 16px 0 rgba(27,38,32,0.1);
 
     /* Spacing scale — additive only. Existing layout uses hand-set px
        values throughout; don't force a reflow onto this. Available for
@@ -42,14 +42,13 @@
     --space-8: 96px;
   }
   [data-theme="dark"] {
-    --signal:#D7A16E;
-    --ink:#FFFFFF;
-    --paper:#172536;
-    --paper-dim:#24364A;
-    --slate:#B7C3CE;
-    --line: rgba(247,244,239,0.16);
-    --card-bg: #24364A;
-    --paper-rgb: 23,37,54;
+    --ink:#F0EAD8;
+    --paper:#1B2620;
+    --paper-dim:#24312a;
+    --slate:#a0b0a7;
+    --line: rgba(240,234,216,0.16);
+    --card-bg: #24312a;
+    --paper-rgb: 27,38,32;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth; overflow-x:hidden;}
@@ -209,21 +208,21 @@
   .form-group { margin-bottom: 24px; }
   .form-label{ display:block; margin-bottom:8px; color:var(--signal); font-family:'IBM Plex Mono', monospace; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; }
   .form-input{
-    width:100%; padding:14px; border:1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.03);
+    width:100%; padding:14px; border:1px solid rgba(240,234,216,0.2); background: rgba(240,234,216,0.03);
     color:var(--paper); border-radius:4px; font-family:'IBM Plex Sans', sans-serif; font-size:1rem; transition: var(--transition);
   }
-  .form-input:focus{ outline:none; border-color:var(--signal); background: rgba(255,255,255,0.08); }
+  .form-input:focus{ outline:none; border-color:var(--signal); background: rgba(240,234,216,0.08); }
   .form-input.invalid { border-color: var(--error); }
-  .form-input::placeholder{ color: rgba(255,255,255,0.4); }
+  .form-input::placeholder{ color: rgba(240,234,216,0.4); }
   textarea.form-input{ resize: vertical; }
   select.form-input{ cursor: pointer; }
   .form-row2{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
   @media (max-width:760px){ .form-row2{ grid-template-columns:1fr; } }
-  .form-hint{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; color: rgba(255,255,255,0.55); margin-top:6px; display:block; }
+  .form-hint{ font-family:'IBM Plex Mono', monospace; font-size:0.68rem; color: rgba(240,234,216,0.55); margin-top:6px; display:block; }
   /* Honeypot: invisible to people, present to bots that fill every field. */
   .honeypot{ position:absolute !important; left:-9999px !important; width:1px; height:1px; opacity:0; pointer-events:none; }
   .success-overlay {
-    position: fixed; inset: 0; background: rgba(23,37,54,0.95); z-index: 1000;
+    position: fixed; inset: 0; background: rgba(27,38,32,0.95); z-index: 1000;
     display: none; align-items: center; justify-content: center; text-align: center; color: var(--paper); padding: 24px;
   }
   .success-overlay.active { display: flex; animation: fadeIn 0.4s ease; }
@@ -308,20 +307,19 @@
 
   .contact-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
   @media (max-width:760px){ .contact-grid{ grid-template-columns:1fr; } }
-  .contact-card{ background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.2); border-radius:4px; padding:18px; cursor:pointer; position:relative; transition:var(--transition); }
+  .contact-card{ background:rgba(240,234,216,0.03); border:1px solid rgba(240,234,216,0.2); border-radius:4px; padding:18px; cursor:pointer; position:relative; transition:var(--transition); }
   .contact-card:hover{ border-color:var(--signal); }
   .contact-card .label{ font-family:'IBM Plex Mono',monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; color:var(--signal); margin-bottom:6px; }
   .contact-card .value{ font-size:1.05rem; font-weight:600; }
-  .contact-card .copy-hint{ position:absolute; top:12px; right:14px; font-size:.65rem; color:rgba(255,255,255,0.5); opacity:0; transition:opacity .2s ease; }
+  .contact-card .copy-hint{ position:absolute; top:12px; right:14px; font-size:.65rem; color:rgba(240,234,216,0.5); opacity:0; transition:opacity .2s ease; }
   .contact-card:hover .copy-hint{ opacity:1; }
 
   .overlay-check{ font-size:3.2rem; color:var(--signal); margin-bottom:16px; }
   .overlay-title{ font-size:1.8rem; margin-bottom:8px; }
-  .overlay-copy{ color:rgba(255,255,255,0.8); font-size:1.05rem; margin-bottom:20px; }
+  .overlay-copy{ color:rgba(240,234,216,0.8); font-size:1.05rem; margin-bottom:20px; }
   .overlay-ref{ font-family:'IBM Plex Mono',monospace; font-size:.95rem; color:var(--signal); margin-bottom:16px; }
 
-  .btn-signal{ background:var(--signal); color:#FFFFFF; border:none; }
-  [data-theme="dark"] .btn-signal{ color:#172536; }
+  .btn-signal{ background:var(--signal); color:var(--ink); border:none; }
   .btn-block{ width:100%; justify-content:center; }
 
 /* FINAL HERO POLISH — clean artwork, no embedded route strip */
@@ -329,7 +327,7 @@
 .hero-polished .hero-stage{position:relative;width:100%;height:auto;min-height:0;overflow:hidden;background:var(--paper);border-bottom:1px solid var(--line);isolation:isolate;}
 .hero-polished .hero-art{display:block;width:100%;height:auto;line-height:0;}
 .hero-polished .hero-art-image{display:block;width:100%;height:auto;min-height:0;max-height:none;object-fit:initial;object-position:center top;image-rendering:auto;}
-.hero-polished .hero-art-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(23,37,54,0) 55%,rgba(23,37,54,.20) 100%);z-index:1;}
+.hero-polished .hero-art-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(27,38,32,0) 55%,rgba(27,38,32,.20) 100%);z-index:1;}
 [data-theme="dark"] .hero-polished .hero-art-overlay{background:linear-gradient(to bottom,rgba(0,10,12,0) 50%,rgba(0,10,12,.18) 100%);}
 .hero-route-bar{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);}
 .hero-route-endpoint{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px dashed var(--line);border-radius:4px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.06em;color:var(--ink);}

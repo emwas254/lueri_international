@@ -16,14 +16,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#2C211B; --paper:#FFFFFF; --paper-dim:#F3EFE9; --route:#174A72; --slate:#5C6672;
-    --signal:#8B552E; --line: rgba(44,33,27,0.16); --success:#2e7d32; --error:#c62828;
-    --card-bg: var(--paper); --paper-rgb: 255,255,255; --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    --ink:#1B2620; --paper:#F0EAD8; --paper-dim:#e6dfc9; --route:#B8321F; --slate:#4A5A52;
+    --signal:#E8B93D; --line: rgba(27,38,32,0.16); --success:#2e7d32; --error:#c62828;
+    --card-bg: var(--paper); --paper-rgb: 240,234,216; --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
   }
   [data-theme="dark"] {
-    --signal:#D7A16E;
-    --ink:#FFFFFF; --paper:#172536; --paper-dim:#24364A; --slate:#B7C3CE;
-    --line: rgba(247,244,239,0.16); --card-bg:#24364A; --paper-rgb:23,37,54;
+    --ink:#F0EAD8; --paper:#1B2620; --paper-dim:#24312a; --slate:#a0b0a7;
+    --line: rgba(240,234,216,0.16); --card-bg:#24312a; --paper-rgb:27,38,32;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -58,7 +57,7 @@
   .subtitle{ max-width:560px; color:var(--slate); font-size:1.05rem; line-height:1.6; }
   .panel{
     background:var(--card-bg); border:1.5px solid var(--ink); border-radius:4px; padding:32px;
-    margin-top:36px; box-shadow:8px 8px 0 rgba(44,33,27,0.08);
+    margin-top:36px; box-shadow:8px 8px 0 rgba(27,38,32,0.08);
   }
   .tabs{ display:flex; gap:8px; margin-bottom:28px; border-bottom:1px solid var(--line); }
   .tab-btn{
@@ -105,7 +104,7 @@
   .tier-name .signal{ color:var(--signal); }
   .points-num{ font-family:'IBM Plex Mono', monospace; font-size:2rem; font-weight:600; }
   .points-label{ font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; opacity:.7; }
-  .progress-track{ height:8px; background:rgba(255,255,255,0.15); border-radius:8px; margin-top:14px; overflow:hidden; }
+  .progress-track{ height:8px; background:rgba(240,234,216,0.15); border-radius:8px; margin-top:14px; overflow:hidden; }
   .progress-fill{ height:100%; background:var(--signal); border-radius:8px; transition:width .4s ease; }
   .progress-note{ font-size:.78rem; opacity:.75; margin-top:8px; }
   .benefit-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:20px 0; }
@@ -157,9 +156,9 @@
   @media (max-width:480px){ .purchase-cards{ grid-template-columns:1fr; } }
   .purchase-card{
     background:var(--card-bg); border:1.5px solid var(--ink); border-radius:4px; padding:20px;
-    display:flex; flex-direction:column; box-shadow:5px 5px 0 rgba(23,37,54,0.06); transition:var(--transition);
+    display:flex; flex-direction:column; box-shadow:5px 5px 0 rgba(27,38,32,0.06); transition:var(--transition);
   }
-  .purchase-card:hover{ transform:translate(-2px,-2px); box-shadow:7px 7px 0 rgba(23,37,54,0.09); }
+  .purchase-card:hover{ transform:translate(-2px,-2px); box-shadow:7px 7px 0 rgba(27,38,32,0.09); }
   .purchase-card .tname{ font-family:'Oswald', sans-serif; font-size:1.15rem; text-transform:uppercase; color:var(--route); margin-bottom:2px; }
   .purchase-card .tprice{ font-family:'IBM Plex Mono', monospace; font-size:1.3rem; font-weight:600; margin-bottom:2px; }
   .purchase-card .tperiod{ font-family:'IBM Plex Mono', monospace; font-size:.68rem; color:var(--slate); text-transform:uppercase; letter-spacing:.06em; margin-bottom:14px; }
@@ -176,7 +175,7 @@
   .plan-banner.show{ display:flex; }
   .plan-banner .pb-label{ font-family:'IBM Plex Mono', monospace; font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; opacity:.75; }
   .plan-banner .pb-tier{ font-family:'Oswald', sans-serif; font-size:1.1rem; text-transform:uppercase; color:var(--signal); }
-  .plan-banner .pb-clear{ background:none; border:1px solid rgba(255,255,255,0.4); color:var(--paper); border-radius:3px;
+  .plan-banner .pb-clear{ background:none; border:1px solid rgba(240,234,216,0.4); color:var(--paper); border-radius:3px;
     padding:5px 10px; font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; cursor:pointer; font-family:'IBM Plex Mono', monospace; }
   .plan-banner .pb-clear:hover{ border-color:var(--signal); color:var(--signal); }
 </style>
@@ -400,12 +399,12 @@
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
       <style>
-        :root{ --ink:#2C211B; --paper:#FFFFFF; --paper-dim:#F3EFE9; --route:#174A72; --slate:#5C6672; --signal:#8B552E; --line:rgba(44,33,27,0.16); --success:#2e7d32; }
+        :root{ --ink:#1B2620; --paper:#F0EAD8; --paper-dim:#e6dfc9; --route:#B8321F; --slate:#4A5A52; --signal:#E8B93D; --line:rgba(27,38,32,0.16); --success:#2e7d32; }
         *{box-sizing:border-box;}
         body{ margin:0; padding:32px 16px 60px; background:var(--paper-dim); color:var(--ink); font-family:'IBM Plex Sans', sans-serif; }
         .mono{ font-family:'IBM Plex Mono', monospace; }
         .wrap{ max-width:400px; margin:0 auto; }
-        .receipt{ background:var(--paper); border:1px solid var(--line); border-radius:6px; overflow:hidden; box-shadow:0 18px 40px rgba(23,37,54,0.12); }
+        .receipt{ background:var(--paper); border:1px solid var(--line); border-radius:6px; overflow:hidden; box-shadow:0 18px 40px rgba(27,38,32,0.12); }
         .perf{ height:12px; width:100%; background-image:radial-gradient(circle at 6px 6px, var(--paper-dim) 3.5px, transparent 4px); background-size:12px 12px; background-repeat:repeat-x; }
         .rhead{ padding:22px 24px 16px; border-bottom:1px dashed var(--line); }
         .brandrow{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
