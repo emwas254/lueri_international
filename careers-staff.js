@@ -20,7 +20,7 @@ function renderApplications(){
  <td><a href="mailto:${encodeURIComponent(a.email)}">${window.lueri.escapeHTML(a.email)}</a><br>${window.lueri.escapeHTML(a.phone)}</td>
  <td>${a.cv_url?'<a target="_blank" rel="noopener" href="'+window.lueri.escapeHTML(a.cv_url)+'">CV</a> · ':''}${a.linkedin_url?'<a target="_blank" rel="noopener" href="'+window.lueri.escapeHTML(a.linkedin_url)+'">LinkedIn</a>':''}<br><span class="muted">${window.lueri.escapeHTML(a.summary).slice(0,180)}${a.summary.length>180?'…':''}</span></td>
  <td><span class="badge">${window.lueri.escapeHTML(a.status)}</span></td>
- <td><select class="select status-change" data-id="${a.id}" style="width:auto"><option>new</option><option>reviewing</option><option>shortlisted</option><option>interview</option><option>rejected</option><option>hired</option><option>withdrawn</option></select></td>
+ <td><select class="select status-change" data-id="${window.lueri.escapeHTML(a.id)}" style="width:auto"><option>new</option><option>reviewing</option><option>shortlisted</option><option>interview</option><option>rejected</option><option>hired</option><option>withdrawn</option></select></td>
  </tr>`).join(''):'<tr><td colspan="6" class="muted">No applications match this filter.</td></tr>';
  body.querySelectorAll('.status-change').forEach(s=>{s.value=applications.find(a=>a.id===s.dataset.id)?.status||'new';s.addEventListener('change',()=>updateStatus(s.dataset.id,s.value))});
 }
