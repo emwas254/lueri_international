@@ -273,7 +273,7 @@ async function registerMember(input) {
 async function getMemberSummary(phone, memberNumber) {
   const normalized = _rewardsNormalizePhone(phone);
   const rawNumber = String(memberNumber || '').trim().toUpperCase();
-  const normalizedNumber = /^\\d+$/.test(rawNumber) ? 'LR-' + rawNumber : (/^LR-\\d+$/.test(rawNumber) ? rawNumber : null);
+  const normalizedNumber = /^\d+$/.test(rawNumber) ? 'LR-' + rawNumber : (/^LR-\d+$/.test(rawNumber) ? rawNumber : null);
   if (!normalized || !normalizedNumber) return { success:false, error:'lookup_required' };
 
   let result;
