@@ -271,10 +271,13 @@ async function registerMember(input) {
 }
 
 async function getMemberSummary(phone, memberNumber) {
-  const normalized = _rewardsNormalizePhone(phone);
+  const rawPhone = String(phone || '').trim();
+  const normalized = _rewardsNormalizePhone(rawPhone);
   const rawNumber = String(memberNumber || '').trim().toUpperCase();
   const normalizedNumber = /^\d+$/.test(rawNumber) ? 'LR-' + rawNumber : (/^LR-\d+$/.test(rawNumber) ? rawNumber : null);
-  if (!normalized || !normalizedNumber) return { success:false, error:'lookup_required' };
+  if (!rawPhone || !rawNumber) return { success:false, error:'lookup_required' };
+  if (!normalized) return { success:false, error:'not_found' };
+  if (!normalizedNumber) return { success:false, error:'lookup_required' };
 
   let result;
   try {
