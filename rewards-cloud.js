@@ -270,20 +270,60 @@ async function registerMember(input) {
   }
 }
 
-async function getMemberSummary(phone) {
-  const normalized = _rewardsNormalizePhone(phone); if (!normalized) return null;
+async function getMemberSummary(phone, memberNumber) {
+  const normalized = _rewardsNormalizePhone(phone);
+  const rawNumber = String(memberNumber || '').trim().toUpperCase();
+  const normalizedNumber = /^\\d+$/.test(rawNumber) ? 'LR-' + rawNumber : (/^LR-\\d+$/.test(rawNumber) ? rawNumber : null);
+  if (!normalized || !normalizedNumber) return { success:false, error:'lookup_required' };
+
   let result;
   try {
-    result = await rpcCall('lookup_member',{p_phone:normalized});
+    result = await rpcCall('get_member_summary', {
+      p_phone: normalized,
+      p_member_number: normalizedNumber
+    });
   } catch (err) {
-    console.error('lookup_member failed:', err);
-    return null;
+    const detail = String(err && err.message || '');
+    const codeMatch = detail.match(/not_found|rate_limited|lookup_required/);
+    return { success:false, error:codeMatch ? codeMatch[0] : 'rpc_error' };
   }
-  if (!result.success || !result.member) return null;
-  const member=result.member; const tierName=capitalizeTier(member.effective_tier || member.tier); member.tier=tierName;
-  const windowSpend=member.tierWindowSpend !== undefined && member.tierWindowSpend !== null ? Number(member.tierWindowSpend) : Number(member.lifetimeSpend)||0;
-  const progress=tierProgress(tierName,windowSpend); _txCache[member.id]=result.transactions||[];
-  return {member,tier:tierName,effective_tier:member.effective_tier || tierName,purchased_tier:member.purchased_tier || null,benefits:getBenefits(tierName),points:Number(member.points)||0,lifetimeSpend:Number(member.lifetimeSpend)||0,nextTier:progress.nextTier,amountToNextTier:progress.remaining,tierProgress:progress.progress};
+
+  const errorCode = result && (result.error || result.code || result.errors?.[0]?.code);
+  if (!result || result.success !== true || !result.member) {
+    return { success:false, error:errorCode || 'not_found' };
+  }
+
+  const source = result.member;
+  const tierName = capitalizeTier(source.effectiveTier || result.tier || source.tier || 'Bronze');
+  const member = {
+    id: source.id,
+    memberNumber: source.memberNumber,
+    name: source.name,
+    phone: source.phone,
+    tier: tierName,
+    effective_tier: tierName,
+    earned_tier: source.earnedTier || null,
+    purchased_tier: source.purchasedTier || null,
+    points: Number(source.points ?? result.points) || 0,
+    lifetimeSpend: Number(source.lifetimeSpend ?? result.lifetimeSpend) || 0
+  };
+  const transactions = Array.isArray(result.transactions) ? result.transactions : [];
+  _txCache[member.id] = transactions;
+
+  return {
+    success:true,
+    member,
+    tier:tierName,
+    effective_tier:tierName,
+    purchased_tier:member.purchased_tier,
+    benefits:Array.isArray(result.benefits) ? result.benefits : getBenefits(tierName),
+    points:Number(result.points ?? member.points) || 0,
+    lifetimeSpend:Number(result.lifetimeSpend ?? member.lifetimeSpend) || 0,
+    nextTier:result.nextTier || null,
+    amountToNextTier:Number(result.amountToNextTier) || 0,
+    tierProgress:Number(result.tierProgress) || 0,
+    transactions
+  };
 }
 
 function getMemberTransactions(memberId) { return _txCache[memberId] || []; }
