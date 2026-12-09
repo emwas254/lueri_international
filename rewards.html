@@ -373,7 +373,7 @@
     } else {
       let html = '<table class="tx-table"><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Points</th><th></th></tr></thead><tbody>';
       txs.forEach(t => {
-        html += `<tr><td>${formatDate(t.date)}</td><td style="text-transform:capitalize;">${t.type}</td><td>${fmt(t.amount)}</td><td>${t.points >= 0 ? '+' : ''}${t.points || 0}</td><td><button class="receipt-link" data-txid="${t.id}">Receipt</button></td></tr>`;
+        html += `<tr><td>${formatDate(t.date)}</td><td style="text-transform:capitalize;">${escapeHTML(t.type)}</td><td>${fmt(t.amount)}</td><td>${t.points >= 0 ? '+' : ''}${t.points || 0}</td><td><button class="receipt-link" data-txid="${escapeHTML(t.id)}">Receipt</button></td></tr>`;
       });
       html += '</tbody></table>';
       txWrap.innerHTML = html;
@@ -391,7 +391,7 @@
     const vatOn = !!c.vatRegistered;
     const vatAmt = vatOn ? tx.amount * c.vatRate / (1 + c.vatRate) : 0;
     const subtotal = vatOn ? tx.amount - vatAmt : tx.amount;
-    const serviceLabel = tx.type.charAt(0).toUpperCase() + tx.type.slice(1);
+    const serviceLabel = escapeHTML(String(tx.type || '').charAt(0).toUpperCase() + String(tx.type || '').slice(1));
     const logo = `${location.origin}/assets/logo-mark.png`;
 
     const win = window.open('', '_blank', 'width=440,height=720');
