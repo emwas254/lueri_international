@@ -243,13 +243,15 @@
         <div id="lookupForm">
           <p style="color:var(--slate); font-size:.92rem; margin:0 0 20px;">Enter both the phone number and member number registered to your Rewards account.</p>
           <div class="msg error" id="lookupMsg"></div>
-          <div class="form-group">
-            <label class="form-label" for="lookupPhone">Phone number</label>
-            <input class="form-input" type="tel" id="lookupPhone" placeholder="07xx xxx xxx" autocomplete="tel">
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="lookupMemberNumber">Member number</label>
-            <input class="form-input" type="text" id="lookupMemberNumber" placeholder="LR-123 or 123" autocomplete="off">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="lookupPhone">Phone number</label>
+              <input class="form-input" type="tel" id="lookupPhone" placeholder="07xx xxx xxx" autocomplete="tel">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lookupMemberNumber">Member number</label>
+              <input class="form-input" type="text" id="lookupMemberNumber" placeholder="LR-123 or 123" autocomplete="off">
+            </div>
           </div>
           <button class="btn btn-primary" id="lookupBtn">View my rewards</button>
           <p class="switch-link">Not a member yet? <a href="#" data-tab="join">Join Lueri Rewards</a></p>
