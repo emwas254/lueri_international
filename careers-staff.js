@@ -35,7 +35,7 @@ async function loadRoles(){
  roles=result.roles||[];
  const open=roles.filter(r=>r.status==='open').length;
  $('openRoles').textContent=open;
- $('rolesList').innerHTML=roles.map(r=>`<div class="role-row"><div><strong>${window.lueri.escapeHTML(r.title)}</strong><br><span class="muted">${window.lueri.escapeHTML(r.department)} · ${window.lueri.escapeHTML(r.location)}</span></div><div>${window.lueri.escapeHTML(r.employment_type)}</div><div><span class="badge">${window.lueri.escapeHTML(r.status)}</span></div><div class="actions">${r.title==='General / Future Opportunity'?'':'<button class="btn role-status" data-id="'+r.id+'" data-status="'+(r.status==='open'?'closed':'open')+'">'+(r.status==='open'?'Close':'Publish')+'</button>'}</div></div>`).join('');
+ $('rolesList').innerHTML=roles.map(r=>`<div class="role-row"><div><strong>${window.lueri.escapeHTML(r.title)}</strong><br><span class="muted">${window.lueri.escapeHTML(r.department)} · ${window.lueri.escapeHTML(r.location)}</span></div><div>${window.lueri.escapeHTML(r.employment_type)}</div><div><span class="badge">${window.lueri.escapeHTML(r.status)}</span></div><div class="actions">${r.title==='General / Future Opportunity'?'':'<button class="btn role-status" data-id="'+window.lueri.escapeHTML(r.id)+'" data-status="'+(r.status==='open'?'closed':'open')+'">'+(r.status==='open'?'Close':'Publish')+'</button>'}</div></div>`).join('');
  $('rolesList').querySelectorAll('.role-status').forEach(b=>b.addEventListener('click',()=>setRoleStatus(b.dataset.id,b.dataset.status)));
 }
 async function setRoleStatus(id,status){
