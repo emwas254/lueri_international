@@ -241,11 +241,15 @@
       <!-- LOOKUP VIEW -->
       <div class="view active" id="view-lookup">
         <div id="lookupForm">
-          <p style="color:var(--slate); font-size:.92rem; margin:0 0 20px;">Enter the phone number you registered with to view your points and tier.</p>
+          <p style="color:var(--slate); font-size:.92rem; margin:0 0 20px;">Enter both the phone number and member number registered to your Rewards account.</p>
           <div class="msg error" id="lookupMsg"></div>
           <div class="form-group">
             <label class="form-label" for="lookupPhone">Phone number</label>
-            <input class="form-input" type="tel" id="lookupPhone" placeholder="07xx xxx xxx">
+            <input class="form-input" type="tel" id="lookupPhone" placeholder="07xx xxx xxx" autocomplete="tel">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lookupMemberNumber">Member number</label>
+            <input class="form-input" type="text" id="lookupMemberNumber" placeholder="LR-123 or 123" autocomplete="off">
           </div>
           <button class="btn btn-primary" id="lookupBtn">View my rewards</button>
           <p class="switch-link">Not a member yet? <a href="#" data-tab="join">Join Lueri Rewards</a></p>
@@ -502,10 +506,20 @@
   document.getElementById('lookupBtn').addEventListener('click', async () => {
     hideMsg('lookupMsg');
     const phone = document.getElementById('lookupPhone').value.trim();
-    if (!phone) { showMsg('lookupMsg', 'Enter your phone number.'); return; }
-    const summary = await getMemberSummary(phone);
-    if (!summary) {
-      showMsg('lookupMsg', "We couldn't find a Rewards account with that number. Double-check the number, or message us on WhatsApp and we'll help.");
+    const memberNumber = document.getElementById('lookupMemberNumber').value.trim();
+    if (!phone || !memberNumber) {
+      showMsg('lookupMsg', 'Enter both your phone number and member number.');
+      return;
+    }
+    const summary = await getMemberSummary(phone, memberNumber);
+    if (!summary?.success || !summary.member) {
+      const code = summary?.error || summary?.code || summary?.errors?.[0]?.code;
+      const messages = {
+        not_found: "Those details don't match. Check your phone number and member number and try again.",
+        rate_limited: 'Too many lookup attempts. Please try again in a few minutes.',
+        lookup_required: 'Enter both your phone number and member number.'
+      };
+      showMsg('lookupMsg', messages[code] || 'We could not verify those Rewards details. Please check both fields and try again.');
       return;
     }
     renderMember(summary);
@@ -516,6 +530,7 @@
     document.getElementById('memberCard').classList.remove('show');
     document.getElementById('lookupForm').style.display = 'block';
     document.getElementById('lookupPhone').value = '';
+    document.getElementById('lookupMemberNumber').value = '';
   });
 
   document.getElementById('joinBtn').addEventListener('click', async () => {
@@ -535,10 +550,10 @@
       && /already exists with this phone number/i.test(String(result?.error || result?.errors?.[0]?.message || ''));
 
     if (duplicatePhone) {
-      const summary = await getMemberSummary(input.phone);
-      if (summary?.success && summary.member) {
-        result = { success: true, existing: true, errors: [], member: summary.member };
-      }
+      joinBtn.disabled = false;
+      joinBtn.textContent = 'Create my Rewards account';
+      showMsg('joinMsg', 'This phone number is already registered. Use the View my rewards tab and enter both your phone number and member number to access your account.');
+      return;
     }
 
     joinBtn.disabled = false;
@@ -564,6 +579,7 @@
       continueBtn.remove();
       showTab('lookup');
       document.getElementById('lookupPhone').value = input.phone;
+      document.getElementById('lookupMemberNumber').value = result.member.memberNumber || '';
       document.getElementById('lookupBtn').click();
     }, { once: true });
     document.getElementById('joinSuccessMsg').insertAdjacentElement('afterend', continueBtn);
